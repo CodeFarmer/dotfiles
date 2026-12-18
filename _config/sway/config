@@ -72,11 +72,11 @@ include /etc/sway/config-vars.d/*
     # Start a terminal
     bindsym $mod+Return exec $term
 
-    # Kill focused window
-    bindsym $mod+Shift+q kill
+    # Kill focused window (Awesome-ish keybinding)
+    bindsym $mod+Shift+c kill
 
-    # Start your launcher
-    bindsym $mod+d exec $menu
+    # Start your launcher (Awesome-ish keybinding)
+    bindsym $mod+r exec $menu
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -86,7 +86,7 @@ include /etc/sway/config-vars.d/*
     floating_modifier $mod normal
 
     # Reload the configuration file
-    bindsym $mod+Shift+c reload
+    bindsym $mod+Shift+r reload
 
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+e exec swaymsg exit
@@ -201,8 +201,10 @@ mode "resize" {
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
-bindsym $mod+r mode "resize"
+# FIXME apparently I might need this
+#bindsym $mod+r mode "resize"
 #
+
 # Utilities:
 #
     # Special keys to adjust volume via PulseAudio
@@ -239,6 +241,7 @@ input type:keyboard {
     xkb_options ctrl:nocaps
 }
 
-output HDMI-A-1 mode 1920x1080@144Hz
-
 include /etc/sway/config.d/*
+
+output HDMI-A-1 mode 1920x1080@144Hz
+exec flameshot
